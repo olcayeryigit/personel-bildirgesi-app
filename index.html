@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Personel Seçimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6 font-sans">
+
+<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
+  <h1 class="text-3xl text-center text-gray-800 mb-6">Personel Seçimi</h1>
+
+  <!-- YİBF Input -->
+  <div class="mb-4 text-center">
+    <input id="yibfInput"
+           type="text"
+           placeholder="YİBF numarasını girin"
+           class="border border-gray-300 rounded-md p-2 w-64 text-center focus:outline-none focus:ring-2 focus:ring-blue-400">
+    <p id="yibfError" class="text-red-500 text-sm mt-1 hidden">Lütfen YİBF girin!</p>
+  </div>
+
+  <!-- Arama -->
+  <div class="mb-2">
+    <input type="text" id="searchInput"
+           placeholder="Personel ara..."
+           class="border border-gray-300 p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-blue-400">
+  </div>
+
+  <!-- Tümünü seç / temizle ve seçim sayısı -->
+  <div class="flex justify-between items-center mb-2">
+    <div>
+      <button id="selectAll" class="bg-green-500 text-white px-4 py-1 rounded">Tümünü Seç</button>
+      <button id="deselectAll" class="bg-red-500 text-white px-4 py-1 rounded">Tümünü Temizle</button>
+    </div>
+    <span id="selectionCount">0 seçildi</span>
+  </div>
+
+  <!-- Personel Listesi -->
+  <div id="listeContainer" class="overflow-y-auto max-h-[300px] border p-4 bg-gray-50 scrollbar-thin scrollbar-thumb-gray-400">
+    <div id="liste"></div>
+    <div id="listeLoading" class="text-center mt-2 hidden">Yükleniyor...</div>
+  </div>
+
+  <!-- Seçilenleri göster -->
+  <div class="mt-4 p-4 border bg-gray-100 rounded">
+    <h2 class="text-lg font-semibold mb-2">Seçilenler:</h2>
+    <ul id="selectedPreview" class="list-disc pl-5 text-gray-700">
+      <!-- Canlı seçilenler buraya eklenecek -->
+    </ul>
+  </div>
+
+  <!-- Gönder Butonu -->
+  <div class="mt-6 text-center">
+    <button id="gonderBtn" class="bg-blue-500 text-white py-2 px-6 rounded">
+      Listeyi Göster
+    </button>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+
+</body>
+</html>

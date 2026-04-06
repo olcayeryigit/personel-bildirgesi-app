@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Seçilen Personeller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      color: #000;
+      line-height: 1.2;
+    }
+
+    h1, h2, h3, strong {
+      font-weight: bold;
+    }
+
+    table {
+      font-size: 10pt;
+    }
+
+    th {
+      font-weight: bold;
+      font-size: 10pt;
+    }
+
+    td {
+      font-size: 10pt;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 20mm;
+      }
+
+      body {
+        background-color: white !important;
+        color: black !important;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 10pt;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+
+      th, td {
+        border: 1px solid #000 !important;
+        padding: 4px;
+      }
+
+      button, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="p-6">
+
+<div class="mt-6 mb-6">
+  <div class="text-center flex flex-col justify-center">
+    <p class="mb-1">TARİHLERİ ARASINI KAPSAYAN</p>
+    <p class="mb-0 font-bold">….. NOLU HAKEDİŞ RAPORUNA AİT PERSONEL BİLDİRGESİ</p>
+  </div>
+</div>
+
+<!-- YİBF -->
+<div class="absolute top-12 right-6">
+  <p class="mb-0 font-semibold text-xs">
+    YİBF NO: <span id="yibfNo"></span>
+  </p>
+</div>
+
+<div class="overflow-x-auto">
+  <table id="secilenTablo" class="min-w-full border border-black border-collapse">
+    <thead>
+      <tr>
+        <th class="py-2 px-1 border border-black text-left">Sıra No</th>
+        <th class="py-2 px-2 border border-black text-left">Adı ve Soyadı</th>
+        <th class="py-2 px-2 border border-black text-left">Denetçi Vasfı ve Mesleği</th>
+        <th class="py-2 px-2 border border-black text-left">Denetçi No / Oda Sicil No</th>
+        <th class="py-2 px-2 border border-black text-left">İşe Başlama Tarihi</th>
+        <th class="py-2 px-6 border border-black text-left">İmzası</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="flex justify-between gap-28 mt-12">
+  <div>
+    <p><strong>NOT:</strong></p>
+    <p class="mt-2">
+      - Düzenleme tarihinde işten ayrılanlardan imza şartı aranmayacak, ancak bu kişiler de belirtilecektir.
+    </p>
+    <p class="mt-2">
+      - Denetçiler için denetçi no, kontrol elemanları için oda sicil no yazılacaktır.
+    </p>
+    <p class="mt-2">
+      - Listede varsa yardımcı kontrol elemanları da yer alacaktır.
+    </p>
+  </div>
+  <div>
+    <p class="mt-2">Yukarıdaki bilgilerin kayıtlarımıza uygun olduğunu onaylarım.</p>
+  </div>
+</div>
+
+<div class="mt-6">
+  <button onclick="window.print()" class="bg-blue-500 text-white py-2 px-4 rounded no-print">
+    Yazdır
+  </button>
+</div>
+
+<script>
+const { ipcRenderer } = require('electron');
+
+ipcRenderer.on('secimler', (event, data) => {
+  const tbody = document.querySelector('#secilenTablo tbody');
+  const yibfSpan = document.getElementById('yibfNo');
+
+  tbody.innerHTML = "";
+
+  yibfSpan.textContent = data.yibf || '';
+
+  data.personeller.forEach((p, index) => {
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td class="py-2 px-2 border border-black">${index + 1}</td>
+      <td class="py-2 px-2 border border-black">${p.adSoyad || ''}</td>
+      <td class="py-2 px-2 border border-black">${p.denetciVasfi || ''}</td>
+      <td class="py-2 px-2 border border-black">${p.denetciNo || ''}</td>
+      <td class="py-2 px-2 border border-black">${p.iseBaslama || ''}</td>
+      <td class="py-2 px-2 border border-black">${p.imza || ''}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+});
+</script>
+
+</body>
+</html>
